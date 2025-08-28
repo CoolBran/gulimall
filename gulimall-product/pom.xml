@@ -38,6 +38,12 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+
 <!--        todo: 在引入spring-boot-starter-test的前提下为什么还需要junit??? 版本问题猜测-->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
