@@ -1,0 +1,14 @@
+# ??????nacos???????
+spring:
+  application:
+    name: gulimall-coupon
+  cloud:
+    nacos:
+      config:
+        server-addr: localhost:8848
+        file-extension: yaml # ???????yaml??
+
+#coupon:
+#  user:
+#    name: branafdaf
+#    age: 21

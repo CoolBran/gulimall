@@ -5,11 +5,14 @@ import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.beans.factory.annotation.Value;
+
 
 import com.gitee.bran.gulimall.coupon.entity.CouponEntity;
 import com.gitee.bran.gulimall.coupon.service.CouponService;
@@ -25,11 +28,23 @@ import com.gitee.bran.common.utils.R;
  * @email 1139730489@qq.com
  * @date 2025-08-26 11:01:47
  */
+@RefreshScope
 @RestController
 @RequestMapping("coupon/coupon")
 public class CouponController {
     @Autowired
     private CouponService couponService;
+
+    @Value("${coupon.user.name}")
+    private String name;
+
+    @Value("${coupon.user.age}")
+    private int age;
+
+    @RequestMapping("/nacos")
+    public R nacos(){
+        return R.ok().put("name", name).put("age", age);
+    }
 
     @RequestMapping("/member/list")
     public  R membercoupons() {
