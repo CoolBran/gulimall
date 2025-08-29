@@ -1,0 +1,8 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        server-addr: localhost:8848
+        namespace: 30f0ccd8-8c60-4e11-b993-2df53f7a3a1c
+        group: dev
+        file-extension: yaml
