@@ -3,3 +3,13 @@ spring:
     nacos:
       discovery:
         server-addr: localhost:8848
+
+    gateway:
+      routes:
+          - id: user-service
+            uri:  https://www.baidu.com
+            predicates:
+              - Query=url,baidu
+
+server:
+  port: 88

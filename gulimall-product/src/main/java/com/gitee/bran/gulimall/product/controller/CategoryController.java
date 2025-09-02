@@ -1,6 +1,7 @@
 package com.gitee.bran.gulimall.product.controller;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
@@ -42,6 +43,14 @@ public class CategoryController {
         return R.ok().put("page", page);
     }
 
+    /**
+     * 查出所有分类以及子分类，以树形结构组装
+     */
+    @RequestMapping("/list/tree")
+    public R listTree(){
+        List<CategoryEntity> entities = categoryService.listWithTree();
+        return R.ok().put("page", entities);
+    }
 
     /**
      * 信息

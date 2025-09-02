@@ -17,7 +17,7 @@ import org.apache.shiro.authc.AuthenticationToken;
  * @author Mark sunlightcs@gmail.com
  */
 public class JWTToken implements AuthenticationToken {
-    private String token;
+    private final String token;
 
     public JWTToken(String token){
         this.token = token;

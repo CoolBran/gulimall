@@ -1,4 +1,3 @@
-# ??????nacos???????
 spring:
   application:
     name: gulimall-coupon
@@ -6,9 +5,16 @@ spring:
     nacos:
       config:
         server-addr: localhost:8848
-        file-extension: yaml # ???????yaml??
+        file-extension: yaml
+        group: dev
 
-#coupon:
-#  user:
-#    name: branafdaf
-#    age: 21
+        namespace: 4da45d86-f256-4177-b028-848a105a7491
+        ext-config[0].data-id: spring.yaml
+        ext-config[0].group: dev
+        ext-config[0].refresh: true
+        ext-config[1].data-id: mybatis-plus.yaml
+        ext-config[1].group: dev
+        ext-config[1].refresh: true
+        ext-config[2].data-id: other.yaml
+        ext-config[2].group: dev
+        ext-config[2].refresh: true

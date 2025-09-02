@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: gulimall-product
+
+  cloud:
+    nacos:
+#      todo: 不知道为什么读不出nacos配置中心的配置, 1.没有使用注解， 2.namespace有异常  3.抓大放下 first  solve：cloud alibaba version 兼容性问题
+#      discovery:
+#        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yaml
+        group: dev
+        namespace: ccc1b953-898b-4d58-b011-d93966dcab05
+        ext-config[0].data-id: spring.yaml
+        ext-config[0].group: dev
+        ext-config[0].refresh: true
+        ext-config[1].data-id: mybatis-plus.yaml
+        ext-config[1].group: dev
+        ext-config[1].refresh: true
+        ext-config[2].data-id: other.yaml
+        ext-config[2].group: dev
+        ext-config[2].refresh: true
