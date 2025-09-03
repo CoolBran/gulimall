@@ -6,10 +6,25 @@ spring:
 
     gateway:
       routes:
-          - id: user-service
-            uri:  https://www.baidu.com
+          - id: product_route
+            uri:  lb://gulimall-product
             predicates:
-              - Query=url,baidu
+                - Path=/api/product/**
+            filters:
+              - RewritePath=/api/(?<segment>.*), /$\{segment}
+
+          - id: admin_route
+            # uri路由的目标地址。lb就是负载均衡，后面跟服务名称。
+            uri:  lb://renren-fast
+            #断言工厂的Path，请求路径必须符合指定规则
+            predicates:
+              - Path=/api/**    # 把所有api开头的请求都转发给renren-fast
+            filters:
+              #路径重写。逗号左边是原路径，右边是重写后的路径
+              - RewritePath=/api/(?<segment>.*),/renren-fast/$\{segment}
+              # 默认规则， 请求过来：http://localhost:88/api/captcha.jpg   转发-->  http://renren-fast:8080/renren-fast/captcha.jpg
+  application:
+    name: gulimall-gateway
 
 server:
   port: 88

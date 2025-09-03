@@ -53,6 +53,14 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryDao, CategoryEntity
         return level1Menus;
     }
 
+    @Override
+    public void removeMenuByIds(List<Long> list) {
+        //TODO 1、检查当前删除的菜单，是否被其他地方引用
+
+        //TODO 软删
+        baseMapper.deleteBatchIds(list);
+    }
+
     //递归查找所有菜单的子菜单
     private List<CategoryEntity> getChildren(CategoryEntity root, List<CategoryEntity> all){
 //        优化：只递归到三级菜单
