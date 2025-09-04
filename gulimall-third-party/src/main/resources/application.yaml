@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    alicloud:
+      access-key: LTAI5tNdeJjDXiK3G1wUqWxh
+      secret-key: Sbt03KKYcWKggS0gqUcCnOzfAwuksC
+      oss:
+        endpoint: https://oss-cn-hangzhou.aliyuncs.com
+        bucket: gulimall4bran
+server:
+  port: 30000
