@@ -1,10 +1,14 @@
 package com.gitee.bran.gulimall.product.controller;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.gitee.bran.common.validator.group.UpdateGroup;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,6 +20,7 @@ import com.gitee.bran.gulimall.product.service.BrandService;
 import com.gitee.bran.common.utils.PageUtils;
 import com.gitee.bran.common.utils.R;
 
+import javax.validation.Valid;
 
 
 /**
@@ -59,10 +64,24 @@ public class BrandController {
      */
     @RequestMapping("/save")
     //@RequiresPermissions("product:brand:save")
-    public R save(@RequestBody BrandEntity brand){
-		brandService.save(brand);
-
+    public R save(@RequestBody @Valid BrandEntity brand, BindingResult result){
+        if (result.hasErrors()){
+            Map<String, String> map = new HashMap<>();
+            //1、获取校验的结果
+            result.getFieldErrors().forEach((item)->{
+                //获取到错误提示
+                String message = item.getDefaultMessage();
+                //获取到错误属性的名字
+                String field = item.getField();
+                map.put(field, message);
+            });
+            return R.error().put("data", map);
+        }else{
+            brandService.save(brand);
+        }
         return R.ok();
+//        brandService.save(brand);
+//        return R.ok();
     }
 
     /**
@@ -70,8 +89,8 @@ public class BrandController {
      */
     @RequestMapping("/update")
     //@RequiresPermissions("product:brand:update")
-    public R update(@RequestBody BrandEntity brand){
-		brandService.updateById(brand);
+    public R update(@Validated(value = {UpdateGroup.class})@RequestBody BrandEntity brand){
+        brandService.updateByIdDetail(brand);
 
         return R.ok();
     }

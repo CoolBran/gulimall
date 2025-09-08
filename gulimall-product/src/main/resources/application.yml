@@ -29,7 +29,7 @@ mybatis-plus:
 
 logging:
   level:
-    com.gitee.bran.gulimall: ddebug
+    com.gitee.bran.gulimall: debug
 
 #LTAI5tNdeJjDXiK3G1wUqWxh
 #Sbt03KKYcWKggS0gqUcCnOzfAwuksC
