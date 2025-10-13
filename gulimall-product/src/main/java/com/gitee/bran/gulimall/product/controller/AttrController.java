@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.gitee.bran.gulimall.product.vo.AttrGroupRelationVo;
 import com.gitee.bran.gulimall.product.vo.AttrRespVo;
 import com.gitee.bran.gulimall.product.vo.AttrVo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,10 +32,11 @@ public class AttrController {
 
 
 
-    @GetMapping("/base/list/{catlogId}")
-    public R list(@RequestParam Map<String, Object> params,
-                  @PathVariable("catlogId") Long catlogId){
-        PageUtils page = attrService.queryBaseAttrPage(params, catlogId);
+    @GetMapping("/{attrType}/list/{catlogId}")
+    public R baseAttrList(@RequestParam Map<String, Object> params,
+                  @PathVariable("catlogId") Long catlogId,
+                          @PathVariable("attrType") String attrType){
+        PageUtils page = attrService.queryBaseAttrPage(params, catlogId, attrType);
 
         return R.ok().put("page", page);
     }
@@ -79,8 +81,8 @@ public class AttrController {
      */
     @RequestMapping("/update")
     //@RequiresPermissions("product:attr:update")
-    public R update(@RequestBody AttrEntity attr){
-		attrService.updateById(attr);
+    public R update(@RequestBody AttrVo attr){
+		attrService.updateAttr(attr);
 
         return R.ok();
     }
