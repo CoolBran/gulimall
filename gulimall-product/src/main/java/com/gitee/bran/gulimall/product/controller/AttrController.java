@@ -1,9 +1,12 @@
 package com.gitee.bran.gulimall.product.controller;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.gitee.bran.gulimall.product.entity.ProductAttrValueEntity;
+import com.gitee.bran.gulimall.product.service.ProductAttrValueService;
 import com.gitee.bran.gulimall.product.vo.AttrGroupRelationVo;
 import com.gitee.bran.gulimall.product.vo.AttrRespVo;
 import com.gitee.bran.gulimall.product.vo.AttrVo;
@@ -30,7 +33,22 @@ public class AttrController {
     @Autowired
     private AttrService attrService;
 
+    @Autowired
+    private ProductAttrValueService productAttrValueService;
 
+    @PostMapping("/update/{spuId}")
+    public R updateSpuAttr(@PathVariable("spuId") Long spuId, @RequestBody List<ProductAttrValueEntity> entities){
+        productAttrValueService.updateSpuAttr(spuId, entities);
+
+        return R.ok();
+    }
+
+    @GetMapping("/base/listforspu/{spuId}")
+    public R baseListforspu(@PathVariable("spuId") Long spuId){
+        List<ProductAttrValueEntity> entityList = productAttrValueService.baseAttrlistForSpu(spuId);
+
+        return R.ok().put("data", entityList);
+    }
 
     @GetMapping("/{attrType}/list/{catlogId}")
     public R baseAttrList(@RequestParam Map<String, Object> params,

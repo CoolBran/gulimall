@@ -1,21 +1,19 @@
 package com.gitee.bran.gulimall.ware.controller;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.gitee.bran.gulimall.ware.vo.MergeVo;
+import com.gitee.bran.gulimall.ware.vo.PurchaseDoneVo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.gitee.bran.gulimall.ware.entity.PurchaseEntity;
 import com.gitee.bran.gulimall.ware.service.PurchaseService;
 import com.gitee.bran.common.utils.PageUtils;
 import com.gitee.bran.common.utils.R;
-
 
 
 /**
@@ -30,6 +28,21 @@ import com.gitee.bran.common.utils.R;
 public class PurchaseController {
     @Autowired
     private PurchaseService purchaseService;
+
+    @PostMapping("/merge")
+    //@RequiresPermissions("ware:purchase:list")
+    public R merge(@RequestBody MergeVo mergeVo){
+        purchaseService.mergePurchase(mergeVo);
+        return R.ok();
+    }
+
+    @RequestMapping("/unreceive/list")
+    //@RequiresPermissions("ware:purchase:list")
+    public R unreceiveList(@RequestParam Map<String, Object> params){
+        PageUtils page = purchaseService.queryPageUnreceive(params);
+
+        return R.ok().put("page", page);
+    }
 
     /**
      * 列表
@@ -84,6 +97,26 @@ public class PurchaseController {
     public R delete(@RequestBody Long[] ids){
 		purchaseService.removeByIds(Arrays.asList(ids));
 
+        return R.ok();
+    }
+
+    /**
+     * 领取采购单/ware/purchase/received
+     */
+    @PostMapping("/received")
+    //@RequiresPermissions("ware:purchase:list")
+    public R received(@RequestBody List<Long> ids){
+        purchaseService.received(ids);
+        return R.ok();
+    }
+
+    /**
+     * 完成采购
+     */
+    @PostMapping("/done")
+    //@RequiresPermissions("ware:purchase:list")
+    public R received(@RequestBody PurchaseDoneVo vo){
+        purchaseService.done(vo);
         return R.ok();
     }
 

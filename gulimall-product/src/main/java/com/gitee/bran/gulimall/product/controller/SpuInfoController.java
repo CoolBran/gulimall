@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Map;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
+import com.gitee.bran.gulimall.product.vo.SpuSaveVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,6 +27,16 @@ import com.gitee.bran.common.utils.R;
 public class SpuInfoController {
     @Autowired
     private SpuInfoService spuInfoService;
+
+    /**
+     * 保存
+     */
+    @RequestMapping("/save")
+    public R save(@RequestBody SpuSaveVo spuSaveVo){
+        spuInfoService.saveSpuInfo(spuSaveVo);
+
+        return R.ok();
+    }
 
     // product/spuinfo/{spuId}/up
     @PostMapping("/{spuId}/up")
@@ -59,13 +70,13 @@ public class SpuInfoController {
     /**
      * 保存
      */
-    @RequestMapping("/save")
-    //@RequiresPermissions("product:spuinfo:save")
-    public R save(@RequestBody SpuInfoEntity spuInfo){
-		spuInfoService.save(spuInfo);
-
-        return R.ok();
-    }
+//    @RequestMapping("/save")
+//    //@RequiresPermissions("product:spuinfo:save")
+//    public R save(@RequestBody SpuInfoEntity spuInfo){
+//		spuInfoService.save(spuInfo);
+//
+//        return R.ok();
+//    }
 
     /**
      * 修改

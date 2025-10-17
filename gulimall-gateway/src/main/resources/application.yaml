@@ -22,6 +22,21 @@ spring:
                     #http://localhost:88/api/thirdparty/oss/policy--->http://localhost:30000/oss/policy
               - RewritePath=/api/thirdparty/(?<segment>.*),/$\{segment}
 
+          - id: member_route
+            uri: lb://gulimall-member
+            predicates:
+              - Path=/api/member/**
+            filters:
+              #http://localhost:88/api/member/oss/policy--->http://localhost:30000/oss/policy
+              - RewritePath=/api/(?<segment>.*),/$\{segment}
+
+          - id: ware_route
+            uri: lb://gulimall-ware
+            predicates:
+              - Path=/api/ware/**
+            filters:
+              - RewritePath=/api/(?<segment>.*),/$\{segment}
+
           - id: admin_route
             # uri路由的目标地址。lb就是负载均衡，后面跟服务名称。
             uri:  lb://renren-fast

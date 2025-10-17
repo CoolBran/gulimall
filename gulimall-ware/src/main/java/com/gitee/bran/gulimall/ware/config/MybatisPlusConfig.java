@@ -1,0 +1,24 @@
+package com.gitee.bran.gulimall.ware.config;
+
+
+import com.baomidou.mybatisplus.extension.plugins.PaginationInterceptor;
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
+@Configuration
+@EnableTransactionManagement
+@MapperScan("com.gitee.bran.gulimall.ware.dao")
+public class MybatisPlusConfig {
+    @Bean
+    public PaginationInterceptor mybatisPlusInterceptor(){
+        PaginationInterceptor paginationInterceptor = new PaginationInterceptor();
+
+        paginationInterceptor.setOverflow(true);
+
+        paginationInterceptor.setLimit(1000);
+
+        return paginationInterceptor;
+    }
+}
